@@ -17,6 +17,11 @@
   object-fit: cover;
 }
 
+/* Loading logo: cinta cortita arriba (que se vea el logo blanco) y las manos enteras abajo */
+.cover-loading-logo {
+  object-position: 50% 85%;
+}
+
 .cover-coppola {
   background: #c99563;
   color: #432820;
