@@ -111,8 +111,9 @@
 .hero-art img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 85%;
+  height: 85%;
+  margin: auto;
   object-fit: contain;
   animation: estampilla 3.5s ease-in-out infinite alternate;
 }
@@ -242,18 +243,38 @@
 }
 
 .project-cover {
-  height: clamp(300px,34vw,500px);
+  height: clamp(260px,min(28vw,58vh),420px);
   position: relative;
   overflow: hidden;
   isolation: isolate;
   display: grid;
   place-items: center;
-  transition: border-radius .35s;
+  --r: 0px; /* en las portadas la estampilla aparece recién con el hover */
+  transition: --r .35s;
+}
+
+/* Borde troquelado de estampilla: una grilla de agujeros centrados en el borde
+   y un rectángulo que tapa los del medio. --r es el radio del agujero */
+.project-cover,
+.portrait {
+  -webkit-mask:
+    radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+  mask:
+    radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+}
+
+@property --r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
 .project-button:hover .project-cover,
-.project-button:focus-visible .project-cover {
-  border-radius: 90px 8px 90px 8px;
+.project-button:focus-visible .project-cover,
+.project-card.touched .project-cover {
+  --r: 9px;
 }
 
 .cover-overlay {
@@ -292,8 +313,26 @@
   transform: scale(1.02);
 }
 
+.overlay-concept {
+  position: relative;
+  z-index: 1;
+  width: min(86%,600px);
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(74,27,39,.88);
+  color: #818a50;
+  font-family: "DM Sans",sans-serif;
+  font-size: clamp(16px,2vw,28px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
 .overlay-caption {
   position: absolute;
+  z-index: 2;
   bottom: 22px;
   right: 22px;
   padding: 9px 15px;
@@ -315,7 +354,7 @@
 }
 
 .project-meta h3 {
-  font-size: clamp(26px,3vw,40px);
+  font-size: clamp(20px,1.9vw,28px);
   line-height: 1.05;
   margin: 0;
   transition: color .2s;
@@ -338,16 +377,21 @@
   grid-column: 1 / 2;
 }
 
+/* Alto 0: la rama queda centrada justo en el límite entre Proyectos y Nosotras */
 .branch-divider {
+  position: relative;
+  z-index: 2;
+  height: 0;
   display: flex;
   justify-content: center;
-  padding: 12px 0;
-  color: var(--olive);
+  align-items: flex-start; /* si no, la imagen se estira al alto 0 del contenedor */
 }
 
-.branch-divider svg {
-  width: 210px;
-  height: 70px;
+.branch-divider img {
+  flex: none;
+  width: min(380px,70vw);
+  height: auto;
+  transform: translateY(-50%);
 }
 
 .about {
@@ -373,6 +417,7 @@
 }
 
 .portrait {
+  --r: 6px; /* estampilla fija (la máscara está junto a .project-cover) */
   height: 215px;
   background: #d8d7bd;
   position: relative;
@@ -563,7 +608,7 @@
 
 .contact-inner {
   display: grid;
-  grid-template-columns: minmax(0,max-content) clamp(140px,14vw,200px);
+  grid-template-columns: minmax(0,max-content) clamp(180px,18vw,250px);
   justify-content: center;
   align-items: center;
   gap: clamp(28px,6vw,90px);
@@ -795,7 +840,7 @@
   }
 
   .drink {
-    width: 150px;
+    width: 190px;
     margin: 0 auto;
   }
 }
