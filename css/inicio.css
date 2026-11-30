@@ -320,7 +320,7 @@
   padding: 18px 22px;
   border-radius: 18px;
   background: rgba(74,27,39,.88);
-  color: #818a50;
+  color: #9ad4f5; /* celeste que contrasta con el bordó */
   font-family: "DM Sans",sans-serif;
   font-size: clamp(16px,2vw,28px);
   font-weight: 700;
@@ -328,6 +328,11 @@
   letter-spacing: .04em;
   text-align: left;
   text-transform: uppercase;
+}
+
+/* Conceptos que tienen que entrar en una sola línea */
+.overlay-concept--una-linea {
+  white-space: nowrap;
 }
 
 .overlay-caption {
