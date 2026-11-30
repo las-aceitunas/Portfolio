@@ -648,12 +648,18 @@
   gap: 20px;
 }
 
-.contact-links a {
+.contact-links a,
+.contact-links .contact-location {
   font-family: "Fraunces",serif;
   font-size: clamp(20px,2.5vw,32px);
   border-bottom: 1px solid var(--olive);
   padding-bottom: 5px;
   transition: color .2s,border-color .2s;
+}
+
+.contact-links .contact-location {
+  border-bottom: 0;
+  color: var(--wine);
 }
 
 .contact-links a:hover {
