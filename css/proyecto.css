@@ -257,6 +257,11 @@
   overflow-x: auto;
 }
 
+/* Sin el título "Board:" arriba, deja aire con el video */
+.board-sin-titulo {
+  margin-top: 40px;
+}
+
 .board .media-full {
   min-width: var(--board,0);
 }
