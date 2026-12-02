@@ -139,6 +139,27 @@
   margin-top: 0;
 }
 
+/* Rivadoodle: muestra de producto final, 4 hojas chicas una al lado de la otra */
+.muestras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: clamp(12px, calc(var(--a) * .02), 28px);
+}
+
+.muestras img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(76,87,42,.12);
+}
+
+@media (max-width:650px) {
+  .muestras {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
 /* Coppola: "Otras activaciones" más cerca de la lista de locaciones */
 .detail-content-solo {
   padding-bottom: 20px;
