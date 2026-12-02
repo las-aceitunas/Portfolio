@@ -106,6 +106,19 @@
   padding: 65px 0;
 }
 
+/* Sin título "La idea detrás": el texto ocupa una sola columna */
+.detail-content-solo {
+  grid-template-columns: 1fr;
+}
+
+.detail-content-solo p {
+  margin-top: 0;
+}
+
+.board-corcho {
+  margin-top: 20px;
+}
+
 .detail-content h2 {
   font-size: clamp(34px,4vw,58px);
   color: var(--wine);
