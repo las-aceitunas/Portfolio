@@ -16,6 +16,29 @@
 .detail-view {
   padding: 125px 0 90px;
   min-height: 100vh;
+  /* Alto disponible debajo del header: imágenes y videos entran enteros en la pantalla.
+     --r (en cada página) es la proporción ancho/alto de la imagen más alta del proyecto. */
+  --alto: calc(100vh - 150px);
+  --ancho: min(100%, calc(var(--alto) * var(--r, 1.778)));
+  /* El mismo ancho en px (para escalar los textos con las imágenes y mantener las proporciones) */
+  --a: min(100vw - 2*clamp(22px,5vw,80px), 1380px, calc(var(--alto) * var(--r, 1.778)));
+}
+
+/* Todo el contenido del proyecto toma el ancho de sus imágenes, centrado,
+   así el título y la frase quedan alineados con los bordes de lo que va abajo */
+.detail-view .wrap > :not(.back-btn) {
+  width: var(--ancho);
+  margin-inline: auto;
+}
+
+.detail-view .wrap > .back-btn {
+  margin-left: calc((100% - var(--ancho)) / 2);
+}
+
+/* Otras activaciones: título y fotos entran juntos en la pantalla */
+.detail-view .wrap > .activaciones,
+.detail-view .wrap > .activaciones-titulo {
+  width: min(var(--ancho), max(620px, calc(240vh - 820px)));
 }
 
 .back-btn {
@@ -42,35 +65,36 @@
 }
 
 .detail-head {
-  display: grid;
-  grid-template-columns: 1.4fr .6fr;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   gap: 30px;
-  align-items: end;
   margin-bottom: 40px;
 }
 
 .detail-head h1 {
-  font-size: clamp(16px,3.7vw,60px);
+  font-size: clamp(16px, calc(var(--a) * .04), 60px);
   line-height: 1.05;
   color: var(--olive);
   margin: 12px 0 0;
+  white-space: nowrap;
 }
 
 .detail-head p {
-  font-size: 17px;
+  font-size: clamp(13px, calc(var(--a) * .0125), 17px);
   max-width: 450px;
   margin: 0 0 5px;
+  white-space: nowrap;
 }
 
 /* Frase pegada al borde derecho del video/imagen de abajo */
 .detail-head .frase-derecha {
-  justify-self: end;
   text-align: right;
 }
 
 .detail-cover {
-  height: min(63vw,650px);
-  min-height: 350px;
+  position: relative;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -115,18 +139,28 @@
   margin-top: 0;
 }
 
+/* Coppola: "Otras activaciones" más cerca de la lista de locaciones */
+.detail-content-solo {
+  padding-bottom: 20px;
+}
+
+.activaciones-titulo {
+  margin-top: 0;
+}
+
 .board-corcho {
   margin-top: 20px;
 }
 
 .detail-content h2 {
-  font-size: clamp(34px,4vw,58px);
+  font-size: clamp(24px, calc(var(--a) * .037), 58px);
   color: var(--wine);
   margin: 0;
+  white-space: nowrap;
 }
 
 .detail-content p {
-  font-size: 18px;
+  font-size: clamp(14px, calc(var(--a) * .0145), 18px);
   max-width: 750px;
 }
 
@@ -137,20 +171,22 @@
 .detail-content ul {
   margin: 0;
   padding-left: 20px;
-  font-size: 18px;
+  font-size: clamp(14px, calc(var(--a) * .0145), 18px);
   line-height: 1.6;
 }
 
 /* Activaciones secundarias: las tres fotos quedan del mismo tamaño y la descripción aparece al pasar el mouse */
 .activaciones {
+  --pad: clamp(16px, calc(var(--a) * .022), 30px);
   display: grid;
-  grid-template-columns: calc((100% - 160px) * 2 / 3 + 78px) minmax(0,1fr);
+  /* 2 columnas de modo que las 3 fotos midan lo mismo (16px entre fotos, 20px entre tarjetas) */
+  grid-template-columns: calc((100% - 4 * var(--pad) - 36px) * 2 / 3 + 2 * var(--pad) + 16px) minmax(0,1fr);
   gap: 20px;
 }
 
 .activacion {
   margin: 0;
-  padding: 30px;
+  padding: var(--pad);
   border: 1px solid var(--line);
   background: var(--paper);
 }
@@ -161,9 +197,9 @@
 
 .activacion .number {
   display: block;
-  margin-bottom: 22px;
+  margin-bottom: clamp(12px, calc(var(--a) * .016), 22px);
   font-family: "Fraunces",serif;
-  font-size: 56px;
+  font-size: clamp(30px, calc(var(--a) * .04), 56px);
   color: var(--olive);
   line-height: 1;
 }
@@ -192,11 +228,11 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 30px;
+  padding: clamp(12px, calc(var(--a) * .016), 30px);
   background: rgba(81,30,48,.86);
   color: var(--cream);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: clamp(12px, calc(var(--a) * .0135), 18px);
+  line-height: 1.4;
   text-align: center;
   opacity: 0;
   transition: opacity .35s;
@@ -234,9 +270,10 @@
 }
 
 .media-heading {
-  font-size: clamp(38px,5vw,70px);
+  font-size: clamp(26px, calc(var(--a) * .05), 70px);
   color: var(--olive);
   margin: 30px 0;
+  white-space: nowrap;
 }
 
 .media-grid {
@@ -265,7 +302,7 @@
 
 /* Board con un poco de margen; al alejar el zoom se achica (tope de 1720px) y al acercarlo se agranda (js/board.js) */
 .board {
-  width: min(100% - 2*clamp(16px,3vw,48px),1720px);
+  width: min(100% - 2*clamp(16px,3vw,48px),1720px,calc(var(--alto) * var(--r, 1.778)));
   margin-inline: auto;
   overflow-x: auto;
 }
@@ -281,7 +318,7 @@
 
 /* Banda a casi todo el ancho, con márgenes del fondo crema (mismos que el board) */
 .banda {
-  width: min(100% - 2*clamp(16px,3vw,48px),1720px);
+  width: min(100% - 2*clamp(16px,3vw,48px),1720px,calc(var(--alto) * var(--r, 1.778)));
   margin: 0 auto;
 }
 
@@ -381,9 +418,10 @@
   border: 0;
   background: none;
   font-family: "Fraunces",serif;
-  font-size: clamp(30px,5vw,65px);
+  font-size: clamp(18px, calc(var(--a) * .042), 65px);
   color: var(--olive);
   text-align: right;
+  white-space: nowrap;
 }
 
 .detail-next a:hover {
@@ -398,6 +436,20 @@
   .detail-head h1 {
     font-size: clamp(15px,5vw,44px);
     margin-bottom: 18px;
+    white-space: normal;
+  }
+
+  .detail-head p {
+    white-space: normal;
+  }
+}
+
+/* En celular los títulos largos pueden pasar a dos líneas para no salirse de la pantalla */
+@media (max-width:650px) {
+  .detail-content h2,
+  .media-heading,
+  .detail-next a {
+    white-space: normal;
   }
 }
 
@@ -410,11 +462,6 @@
 @media (max-width:650px) {
   .detail-view {
     padding-top: 105px;
-  }
-
-  .detail-cover {
-    height: 85vw;
-    min-height: 300px;
   }
 
   .detail-content {
